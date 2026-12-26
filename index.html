@@ -1,171 +1,429 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ru">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Портфолио дизайнера и разработчика" />
-    <title>Портфолио — Нурмухаммед</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="styles.css" />
-  </head>
-  <body>
-    <header class="header" id="top">
-      <nav class="nav container" aria-label="Главная навигация">
-        <a class="logo" href="#top" aria-label="На главную">N<span>.</span></a>
-        <button class="menu-button" type="button" aria-label="Открыть меню" aria-expanded="false">
-          <span></span><span></span>
-        </button>
-        <div class="nav-links">
-          <a href="#about">Обо мне</a>
-          <a href="#projects">Проекты</a>
-          <a href="#contact">Контакты</a>
-          <button class="theme-button" type="button" aria-label="Переключить тему">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9c0-.5-.04-.98-.11-1.46A7 7 0 0 1 12 3Z"/></svg>
-          </button>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Портфолио — Нурмухаммед</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f6f5f0;
+      --surface: #ffffff;
+      --text: #141413;
+      --muted: #5c5c58;
+      --accent: #7da636;
+      --accent-soft: #eef4e2;
+      --border: #e5e4dc;
+      --radius-lg: 22px;
+      --radius-pill: 999px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg);
+      background-image:
+        linear-gradient(to right, rgba(20, 20, 19, 0.035) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(20, 20, 19, 0.035) 1px, transparent 1px);
+      background-size: 40px 40px;
+      color: var(--text);
+      line-height: 1.45;
+      padding: 16px;
+    }
+
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    /* Шапка */
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 0 28px;
+    }
+
+    .logo {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      background: var(--text);
+      color: #fff;
+      font-weight: 800;
+      font-size: 20px;
+      border-radius: 10px;
+      text-decoration: none;
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--accent-soft);
+      border: 1px solid #d5e2bd;
+      color: #2f4212;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      padding: 8px 14px;
+      border-radius: var(--radius-pill);
+      text-transform: uppercase;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 0 3px rgba(125, 166, 54, 0.25);
+    }
+
+    .menu-btn {
+      width: 38px;
+      height: 38px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      border-radius: 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      cursor: pointer;
+    }
+
+    .menu-btn span {
+      display: block;
+      width: 18px;
+      height: 2px;
+      background: var(--text);
+      border-radius: 2px;
+    }
+
+    /* Главный экран */
+    .hero {
+      margin-bottom: 36px;
+    }
+
+    .eyebrow {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      font-size: clamp(34px, 7vw, 48px);
+      font-weight: 700;
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      margin-bottom: 16px;
+    }
+
+    h1 .accent {
+      color: var(--accent);
+    }
+
+    .subtitle {
+      font-size: 16px;
+      color: var(--muted);
+      max-width: 520px;
+      margin-bottom: 18px;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+
+    .tag {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 6px 14px;
+      border-radius: var(--radius-pill);
+      font-size: 13px;
+      font-weight: 500;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 14px 24px;
+      border-radius: var(--radius-pill);
+      font-size: 15px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: var(--text);
+      color: #fff;
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    /* Секция Bento */
+    .section-label {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    .bento-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-bottom: 40px;
+    }
+
+    .card {
+      position: relative;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+    }
+
+    .card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .card-badge {
+      position: absolute;
+      bottom: 10px;
+      left: 10px;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(6px);
+      padding: 6px 12px;
+      border-radius: var(--radius-pill);
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    }
+
+    .card-geo {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(6px);
+      padding: 5px 10px;
+      border-radius: var(--radius-pill);
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    .card-main {
+      grid-column: span 2;
+      height: 320px;
+    }
+
+    .card-square {
+      height: 180px;
+    }
+
+    .card-wide {
+      grid-column: span 2;
+      height: 190px;
+    }
+
+    .card-stat {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 20px;
+      height: 180px;
+    }
+
+    .stat-num {
+      font-size: 36px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+    }
+
+    .stat-label {
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .card-stack {
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      height: 180px;
+    }
+
+    .stack-text {
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .socials {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .social-link {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text);
+      text-decoration: none;
+      padding: 6px 10px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-pill);
+    }
+
+    /* На экранах шире мобильного */
+    @media (min-width: 600px) {
+      .bento-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+      .card-main {
+        grid-column: span 2;
+        grid-row: span 2;
+        height: 372px;
+      }
+      .card-wide {
+        grid-column: span 2;
+        height: 180px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <a href="#" class="logo">n.</a>
+      <div class="header-right">
+        <div class="status-badge">
+          <span class="status-dot"></span>
+          Доступен для проектов
         </div>
-      </nav>
+        <button class="menu-btn" aria-label="Меню">
+          <span></span>
+          <span></span>
+        </button>
+      </div>
     </header>
 
-    <main>
-      <section class="hero container">
-        <div class="hero-copy reveal">
-          <p class="eyebrow"><span></span> Доступен для проектов</p>
-          <h1>Привет, я <em>Нурмухаммед.</em><br />Создаю цифровые<br />продукты.</h1>
-          <p class="hero-description">Дизайнер и разработчик, который превращает идеи в понятные, красивые и удобные решения.</p>
-          <div class="hero-actions">
-            <a class="button button-primary" href="#projects">Смотреть проекты <span>↗</span></a>
-            <a class="text-link" href="#contact">Связаться со мной <span>→</span></a>
-          </div>
-        </div>
-        <div class="hero-art reveal" aria-label="Абстрактная иллюстрация">
-          <div class="orbit orbit-one"></div>
-          <div class="orbit orbit-two"></div>
-          <div class="sphere sphere-main"></div>
-          <div class="sphere sphere-small"></div>
-          <div class="tag tag-one">UI/UX</div>
-          <div class="tag tag-two">Frontend</div>
-        </div>
-      </section>
-
-      <section class="stats container reveal" aria-label="Ключевые показатели">
-        <div><strong>4+</strong><span>Года опыта</span></div>
-        <div><strong>32</strong><span>Проекта</span></div>
-        <div><strong>12</strong><span>Наград</span></div>
-        <div><strong>98%</strong><span>Довольных клиентов</span></div>
-      </section>
-
-      <section class="about container" id="about">
-        <div class="section-heading reveal">
-          <p class="eyebrow"><span></span> Обо мне</p>
-          <h2>Думаю как дизайнер.<br /><em>Работаю как инженер.</em></h2>
-        </div>
-        <div class="about-grid">
-          <p class="about-lead reveal">Мне нравится находить простой способ решить сложную задачу.</p>
-          <div class="about-copy reveal">
-            <p>Я создаю интерфейсы с вниманием к деталям, типографике и ощущению продукта. Стараюсь сделать результат не только красивым, но и полезным.</p>
-            <div class="skills" aria-label="Навыки">
-              <span>Product Design</span>
-              <span>UI/UX</span>
-              <span>Frontend</span>
-              <span>Branding</span>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section class="projects" id="projects">
-        <div class="container">
-          <div class="section-heading projects-heading reveal">
-            <div>
-              <p class="eyebrow"><span></span> Избранные работы</p>
-              <h2>Недавние <em>проекты</em></h2>
-            </div>
-            <a class="text-link" href="#contact">Все проекты <span>→</span></a>
-          </div>
-
-          <div class="project-grid">
-            <article class="project-card project-wide reveal">
-              <a href="#" aria-label="Открыть проект Fintech Dashboard">
-                <div class="project-image project-image-one">
-                  <div class="mockup-window">
-                    <div class="mockup-top"><i></i><i></i><i></i></div>
-                    <div class="mockup-body">
-                      <aside></aside>
-                      <div class="dashboard">
-                        <div class="dash-head"></div>
-                        <div class="chart"><span></span><span></span><span></span><span></span><span></span></div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-                <div class="project-info">
-                  <div><p>Финтех · Продуктовый дизайн</p><h3>Fintech Dashboard</h3></div>
-                  <span class="project-arrow">↗</span>
-                </div>
-              </a>
-            </article>
-
-            <article class="project-card reveal">
-              <a href="#" aria-label="Открыть проект Forma">
-                <div class="project-image project-image-two">
-                  <div class="phone">
-                    <div class="phone-notch"></div>
-                    <div class="phone-content">
-                      <b>FORMA</b>
-                      <div class="phone-circle"></div>
-                      <div class="phone-lines"><i></i><i></i></div>
-                    </div>
-                  </div>
-                </div>
-                <div class="project-info">
-                  <div><p>Мобильное приложение · UI/UX</p><h3>Forma App</h3></div>
-                  <span class="project-arrow">↗</span>
-                </div>
-              </a>
-            </article>
-
-            <article class="project-card reveal">
-              <a href="#" aria-label="Открыть проект Atlas">
-                <div class="project-image project-image-three">
-                  <div class="brand-card">
-                    <b>ATLAS</b>
-                    <span>®</span>
-                    <div class="brand-mark"></div>
-                  </div>
-                </div>
-                <div class="project-info">
-                  <div><p>Брендинг · Веб-сайт</p><h3>Atlas Studio</h3></div>
-                  <span class="project-arrow">↗</span>
-                </div>
-              </a>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <section class="contact container" id="contact">
-        <div class="contact-card reveal">
-          <div>
-            <p class="eyebrow"><span></span> Начнём проект</p>
-            <h2>Есть идея?<br /><em>Обсудим!</em></h2>
-          </div>
-          <a class="button button-light" href="mailto:hello@example.com">Написать мне <span>↗</span></a>
-        </div>
-      </section>
-    </main>
-
-    <footer class="footer container">
-      <a class="logo" href="#top">N<span>.</span></a>
-      <p>© 2026 Нурмухаммед</p>
-      <div class="socials">
-        <a href="#" aria-label="Telegram">TG</a>
-        <a href="#" aria-label="Instagram">IG</a>
-        <a href="#" aria-label="LinkedIn">IN</a>
+    <section class="hero">
+      <div class="eyebrow">Портфолио / UI/UX &amp; Development</div>
+      <h1>Салам алейкум, я<br><span class="accent">айтишник.</span><br>Создаю сайт позора.<br>ХОТИТЕ ДОБАВЛЮ И ВАС?</h1>
+      <p class="subtitle">
+        Дизайнер и разработчик, который превращает сложные идеи в понятные, красивые и удобные решения.
+      </p>
+      <div class="tags">
+        <span class="tag">UI/UX</span>
+        <span class="tag">Web Design</span>
+        <span class="tag">Frontend</span>
+        <span class="tag">Interaction</span>
       </div>
-    </footer>
+      <div class="actions">
+        <a href="#projects" class="btn btn-primary">Смотреть проекты ↗</a>
+        <a href="#contact" class="btn btn-secondary">Связаться со мной →</a>
+      </div>
+    </section>
 
-    <script src="script.js"></script>
-  </body>
+    <section id="about">
+      <div class="section-label">ЭТИ ЛЮДИ НЕВТИШИКИ!!</div>
+      <div class="bento-grid">
+        <!-- Главное фото -->
+        <div class="card card-main">
+          <img src="photo1.jpg" alt="Нурмухаммед" />
+          <div class="card-geo">Bishkek, Kyrgyzstan 📍</div>
+          <div class="card-badge">Нурмухаммед • Product Designer</div>
+        </div>
+
+        <!-- Ч/Б фото -->
+        <div class="card card-square">
+          <img src="photo2.jpg" alt="Work mode" />
+          <div class="card-badge">Work mode / B&amp;W</div>
+        </div>
+
+        <!-- Статистика -->
+        <div class="card card-stat">
+          <div class="stat-num">15+</div>
+          <div class="stat-label">Проектов</div>
+        </div>
+
+        <!-- Горизонтальное фото с чашкой -->
+        <div class="card card-wide">
+          <img src="photo4.jpg" alt="Break" />
+          <div class="card-badge">Break / Идеи за чашкой чая ☕</div>
+        </div>
+
+        <!-- Мем/вайб фото 1 -->
+        <div class="card card-square">
+          <img src="photo3.jpg" alt="Vibe check" />
+          <div class="card-badge">Vibe check • 24/7</div>
+        </div>
+
+        <!-- Стек и соцсети -->
+        <div class="card card-stack" id="contact">
+          <div class="stack-text">Figma • React • Webflow • UI/UX</div>
+          <div class="socials">
+            <a href="#" class="social-link">TG</a>
+            <a href="#" class="social-link">GH</a>
+            <a href="#" class="social-link">Bē</a>
+          </div>
+        </div>
+
+        <!-- Бэкстейдж фото 2 -->
+        <div class="card card-wide">
+          <img src="photo5.jpg" alt="Backstage" />
+          <div class="card-badge">Бэкстейдж / Life is fun ⚽</div>
+        </div>
+      </div>
+    </section>
+  </div>
+</body>
 </html>
